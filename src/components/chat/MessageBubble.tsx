@@ -1,5 +1,6 @@
 import type { ChatMessage } from '@/types';
 import { cn } from '@/lib/cn';
+import { MessageActions } from './MessageActions';
 import { RichText } from './RichText';
 import { ScriptureCard } from './ScriptureCard';
 
@@ -31,6 +32,7 @@ export function MessageBubble({ message }: { message: ChatMessage }) {
         )}
       >
         <RichText text={message.content} />
+        <MessageActions reply={message.content} passages={message.passages} />
       </div>
 
       {hasPassages && (
