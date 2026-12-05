@@ -1,7 +1,14 @@
 export const RAG_CONFIG = {
-  fetchCount: 10,        // se piden más de los necesarios para poder deduplicar
-  maxPassages: 4,        // pasajes finales enviados al LLM y a la UI
-  threshold: 0.3,        // similitud mínima (a calibrar con consultas reales)
+  // Recuperación
+  fetchCount: 12,          // candidatos por búsqueda (el RPC limita a 20)
+  minSimilarity: 0.4,      // piso absoluto (solo corta lo claramente ajeno)
+  relativeWindow: 0.1,     // descarta candidatos a más de 0.10 por debajo del mejor
+  maxCandidates: 8,        // pasajes que ve el LLM
+
+  // Lo que se muestra en las tarjetas
+  minDisplayedPassages: 2,
+  maxDisplayedPassages: 4,
+
   maxCharsPerPassage: 900,
-  maxMessageChars: 1000, // largo máximo de la situación del usuario
+  maxMessageChars: 1000,   // largo máximo de la situación del usuario
 } as const;

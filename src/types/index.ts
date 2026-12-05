@@ -3,6 +3,9 @@ export interface Passage {
   sourceType: 'scripture' | 'talk';
   work: string;
   book: string;
+  chapter: number | null;
+  verseStart: number | null;
+  verseEnd: number | null;
   reference: string;
   content: string;
   similarity: number;
